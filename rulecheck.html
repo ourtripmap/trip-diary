@@ -1,6 +1,0 @@
-<!DOCTYPE html><meta charset="utf-8"><meta name="robots" content="noindex"><title>check</title><p id="o">...</p>
-<script type="module">
-import{initializeApp}from'./firebase-app.js';import{getAuth,signInAnonymously}from'./firebase-auth.js';import{getDatabase,ref,get,set}from'./firebase-database.js';
-const a=initializeApp({"apiKey":"AIzaSyBfYH6kKEm6Q95IogCXYd6usomu_Svflqk","authDomain":"ourtrip-diary.firebaseapp.com","databaseURL":"https://ourtrip-diary-default-rtdb.asia-southeast1.firebasedatabase.app","projectId":"ourtrip-diary","appId":"1:138308872628:web:d8760923dddea098436ae1"}),o=[];try{const u=(await signInAnonymously(getAuth(a))).user.uid,d=getDatabase(a),t=async(n,f)=>{try{await f();o.push(n+': allowed')}catch(e){o.push(n+': denied')}};
-await t('auto read',()=>get(ref(d,'auto/testroom1')));await t('auto write',()=>set(ref(d,'auto/testroom1'),1));await t('rooms read',()=>get(ref(d,'rooms/testroom1')));await t('root read',()=>get(ref(d,'/')));await t('member write',()=>set(ref(d,'members/testroom1/'+u),{k:'x',p:'-'}))}catch(e){o.push('error '+e.code)}
-document.getElementById('o').textContent=o.join(' | ')+' | done'</script>
